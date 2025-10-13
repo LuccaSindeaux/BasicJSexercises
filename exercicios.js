@@ -66,3 +66,109 @@ function testeAtaque(valorDado, modificador, dificuldade){
           return false;
      }
 }
+
+// 08. Encontrar as coordenadas do caractere "X" dentro de uma matriz e retornar a posição no formato [linha, coluna].
+function encontrarPosicaoDoX(matriz) {
+  for (let i = 0; i < matriz.length; i++) {
+    for (let j = 0; j < matriz[i].length; j++) {      
+      if (matriz[i][j] === 'X') {        
+        return [i, j];
+      }
+    }
+  }
+  return null; 
+}
+
+// --- Testando ---
+const matrizExemplo = [
+  ['*', '*', '*'],
+  ['*', 'X', '*'],
+  ['*', '*', '*']
+];
+
+const posicao = encontrarPosicaoDoX(matrizExemplo);
+console.log(posicao); // Saída esperada: [1, 1]
+
+// 09. agrupar palavras iguais de uma matriz (array 2D) em novos arrays, mantendo a ordem de aparição da primeira palavra.
+function encontrarDuplasDePalavras(matriz) {
+  const grupos = new Map();
+
+  for (const linha of matriz) {
+    for (const palavra of linha) {
+      
+      if (grupos.has(palavra)) {
+        grupos.get(palavra).push(palavra);
+      } else {
+        grupos.set(palavra, [palavra]);
+      }
+    }
+  }
+
+  return Array.from(grupos.values());
+}
+
+// --- Testando com o exemplo da imagem ---
+const matriz = [
+  ['estrela', 'caneta', 'apagador'],
+  ['apagador', 'estrela', 'caneta']
+];
+
+const result = encontrarDuplasDePalavras(matriz);
+console.log(resultado);
+// Saída esperada:
+// [
+//   ['estrela', 'estrela'],
+//   ['caneta', 'caneta'],
+//   ['apagador', 'apagador']
+// ]
+
+// 10. contar o total de letras em todas as strings de uma matriz, com a regra importante de ignorar os espaços em branco.Por exemplo, a string "Computador Pessoal" deve contar como 17 letras, e não 18.
+
+function contarLetrasDeTodasPalavras(matriz) {
+  let contadorTotal = 0;
+
+  for (const linha of matriz) {
+    for (const palavra of linha) {
+      const letrasNaPalavra = palavra.replace(/ /g, '').length;
+      
+      contadorTotal += letrasNaPalavra;
+    }
+  }
+  return contadorTotal;
+}
+
+// 11. Encontrar o k-ésimo elemento 
+function encontrarKesimoMaior(array, k) {
+  const arrayOrdenado = array.sort((a, b) => b - a);
+  return arrayOrdenado[k - 1];
+}
+// Caso 1
+const array1 = [3, 2, 1, 5, 6, 4];
+const k1 = 2;
+console.log(`O ${k1}º maior elemento de [${array1}] é: ${encontrarKesimoMaior(array1, k1)}`);
+// Saída esperada: 5
+
+// Caso 2
+const array2 = [3, 2, 3, 1, 2, 4, 5, 5, 6];
+const k2 = 4;
+console.log(`O ${k2}º maior elemento de [${array2}] é: ${encontrarKesimoMaior(array2, k2)}`);
+// Saída esperada: 4
+
+// 12. Este desafio pede para encontrar o índice da primeira vez que um número (target) aparece em um array já ordenado.
+function encontrarPrimeiraOcorrencia(nums, target) {
+  return nums.indexOf(target);
+}
+
+// --- Teste ---
+const nums = [5, 7, 7, 8, 8, 10];
+const target = 8;
+console.log(encontrarPrimeiraOcorrencia(nums, target)); // Saída: 3
+
+// 13. Devolver se a palavra é palíndromo 
+function ehPalindromo(texto) {
+  const textoTratado = texto.toLowerCase().replace(/ /g, '');
+
+  const textoInvertido = textoTratado.split('').reverse().join('');
+
+  return textoTratado === textoInvertido;
+}
