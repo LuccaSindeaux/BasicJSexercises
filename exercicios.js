@@ -55,3 +55,14 @@ function somaPares(nums){
      }
      return soma;
 }
+
+// 07. Teste de Ataque
+// Em um combate de RPG, um jogador precisa verificar se seu ataque acertou o alvo. Crie uma função que receba três valores inteiros: o primeiro é o valorDado (resultado da rolagem de um dado de 20 lados), o segundo é o modificador (bônus de ataque do jogador) e o terceiro é a dificuldade (valor necessário para acertar o inimigo). Se a soma de valorDado + modificador for maior ou igual à dificuldade, o ataque acerta e a função retorna true. Caso contrário, retorna false.
+
+function testeAtaque(valorDado, modificador, dificuldade){
+     if (valorDado + modificador >= dificuldade){
+          return true;
+     } else{
+          return false;
+     }
+}
